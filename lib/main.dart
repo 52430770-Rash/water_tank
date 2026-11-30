@@ -16,7 +16,7 @@ class WaterTankApp extends StatelessWidget {
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.teal),
         useMaterial3: true,
       ),
-      home: const WaterTankHomePage(),
+      home: const WelcomePage(),
     );
   }
 }
@@ -122,7 +122,6 @@ class _WaterTankHomePageState extends State<WaterTankHomePage> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: const Color(0xFFF1F5F7),
-
       body: SafeArea(
         child: SingleChildScrollView(
           child: Column(
@@ -159,9 +158,7 @@ class _WaterTankHomePageState extends State<WaterTankHomePage> {
                         ),
                       ],
                     ),
-
                     SizedBox(height: 25),
-
                     Text(
                       'Manage your water easily',
                       style: TextStyle(
@@ -170,9 +167,7 @@ class _WaterTankHomePageState extends State<WaterTankHomePage> {
                         fontWeight: FontWeight.bold,
                       ),
                     ),
-
                     SizedBox(height: 10),
-
                     Text(
                       'Estimate your remaining water and plan ahead.',
                       style: TextStyle(color: Colors.white70, fontSize: 15),
@@ -202,36 +197,28 @@ class _WaterTankHomePageState extends State<WaterTankHomePage> {
                           color: Color(0xFF102A43),
                         ),
                       ),
-
                       const SizedBox(height: 20),
-
                       inputField(
                         label: 'Tank Capacity (Litres)',
                         hint: 'e.g. 2000',
                         icon: Icons.water_drop,
                         controller: capacityController,
                       ),
-
                       const SizedBox(height: 20),
-
                       inputField(
                         label: 'Current Water Level (%)',
                         hint: 'e.g. 65',
                         icon: Icons.water,
                         controller: levelController,
                       ),
-
                       const SizedBox(height: 20),
-
                       inputField(
                         label: 'Daily Water Usage (Litres)',
                         hint: 'e.g. 325',
                         icon: Icons.local_drink,
                         controller: usageController,
                       ),
-
                       const SizedBox(height: 25),
-
                       SizedBox(
                         width: double.infinity,
                         height: 55,
@@ -279,9 +266,7 @@ class _WaterTankHomePageState extends State<WaterTankHomePage> {
                           color: Color(0xFF102A43),
                         ),
                       ),
-
                       const SizedBox(height: 20),
-
                       if (!hasCalculated)
                         const Center(
                           child: Padding(
@@ -304,7 +289,6 @@ class _WaterTankHomePageState extends State<WaterTankHomePage> {
                             ),
                           ),
                         ),
-
                       if (hasCalculated)
                         Column(
                           children: [
@@ -319,7 +303,6 @@ class _WaterTankHomePageState extends State<WaterTankHomePage> {
                                 ),
                               ),
                             ),
-
                             const SizedBox(height: 15),
 
                             // Progress bar
@@ -330,7 +313,6 @@ class _WaterTankHomePageState extends State<WaterTankHomePage> {
                               color: isLowWater ? Colors.orange : Colors.teal,
                               backgroundColor: Colors.grey.shade200,
                             ),
-
                             const SizedBox(height: 25),
 
                             // Remaining water
@@ -359,7 +341,6 @@ class _WaterTankHomePageState extends State<WaterTankHomePage> {
                                 ],
                               ),
                             ),
-
                             const SizedBox(height: 20),
 
                             // Estimated days
@@ -367,9 +348,7 @@ class _WaterTankHomePageState extends State<WaterTankHomePage> {
                               'Estimated Time Left',
                               style: TextStyle(color: Colors.grey),
                             ),
-
                             const SizedBox(height: 8),
-
                             Text(
                               '${daysRemaining.toStringAsFixed(1)} Days',
                               style: const TextStyle(
@@ -378,7 +357,6 @@ class _WaterTankHomePageState extends State<WaterTankHomePage> {
                                 color: Color(0xFF102A43),
                               ),
                             ),
-
                             const SizedBox(height: 20),
 
                             // Status message
@@ -419,6 +397,114 @@ class _WaterTankHomePageState extends State<WaterTankHomePage> {
                 ),
               ),
             ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+// Welcome Page
+class WelcomePage extends StatelessWidget {
+  const WelcomePage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: const Color(0xFFF1F5F7),
+      body: SafeArea(
+        child: Center(
+          child: SingleChildScrollView(
+            child: Padding(
+              padding: const EdgeInsets.all(24),
+              child: Container(
+                width: double.infinity,
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 28,
+                  vertical: 40,
+                ),
+                decoration: BoxDecoration(
+                  color: const Color(0xFF102A43),
+                  borderRadius: BorderRadius.circular(30),
+                ),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Container(
+                      padding: const EdgeInsets.all(22),
+                      decoration: BoxDecoration(
+                        color: Colors.teal.withOpacity(0.18),
+                        shape: BoxShape.circle,
+                      ),
+                      child: const Icon(
+                        Icons.water_drop,
+                        size: 70,
+                        color: Colors.tealAccent,
+                      ),
+                    ),
+                    const SizedBox(height: 30),
+                    const Text(
+                      'Water Tank Planner',
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontSize: 30,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                    const SizedBox(height: 18),
+                    const Text(
+                      'Manage your water easily',
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontSize: 22,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                    const SizedBox(height: 12),
+                    const Text(
+                      'Check how much water remains in your tank and plan ahead with a simple estimate.',
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        color: Colors.white70,
+                        fontSize: 16,
+                        height: 1.5,
+                      ),
+                    ),
+                    const SizedBox(height: 35),
+                    SizedBox(
+                      width: double.infinity,
+                      height: 55,
+                      child: ElevatedButton(
+                        onPressed: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => const WaterTankHomePage(),
+                            ),
+                          );
+                        },
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: Colors.teal,
+                          foregroundColor: Colors.white,
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(16),
+                          ),
+                        ),
+                        child: const Text(
+                          'Get Started',
+                          style: TextStyle(
+                            fontSize: 18,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
           ),
         ),
       ),
